@@ -1,6 +1,8 @@
 package store.controller;
 
 import camp.nextstep.edu.missionutils.Console;
+import store.domain.Product;
+import store.domain.Promotion;
 import store.exception.Validator;
 import store.utils.Parser;
 
@@ -16,6 +18,15 @@ public class InputView {
         ));
         List<String> ip=Parser.splitBy(input,",");
         return ip;
+    }
+
+    public String readPromotion(Product product, Promotion promotion){
+        System.out.printf("현재 %s은(는) %d개를 무료로 더 받을 수 있습니다. 추가하시겠습니까? (Y/N)\n",product.getName(),promotion.getGet());
+        String input = readInput(List.of(
+                Validator::validateNotBlank,
+                Validator::validateChoice
+        ));
+        return input;
     }
 
     private String readInput(List<Validator> validators) {
