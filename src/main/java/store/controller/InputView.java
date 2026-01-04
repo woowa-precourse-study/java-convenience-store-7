@@ -2,17 +2,20 @@ package store.controller;
 
 import camp.nextstep.edu.missionutils.Console;
 import store.exception.Validator;
+import store.utils.Parser;
 
 import java.util.List;
 import java.util.NoSuchElementException;
 
 public class InputView {
 
-    public String readMessage() {
+    public List<String> readProduct() {
+        System.out.println("구매하실 상품명과 수량을 입력해 주세요. (예: [사이다-2],[감자칩-1])");
         String input = readInput(List.of(
                 Validator::validateNotBlank
         ));
-        return input;
+        List<String> ip=Parser.splitBy(input,",");
+        return ip;
     }
 
     private String readInput(List<Validator> validators) {

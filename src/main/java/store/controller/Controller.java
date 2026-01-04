@@ -1,7 +1,10 @@
 package store.controller;
 
+import camp.nextstep.edu.missionutils.Console;
 import store.domain.*;
+import store.exception.Validator;
 import store.service.Service;
+import store.utils.Parser;
 
 import java.io.BufferedReader;
 import java.io.IOException;
@@ -10,6 +13,7 @@ import java.nio.file.Path;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
+import java.util.List;
 import java.util.function.Supplier;
 
 public class Controller {
@@ -25,32 +29,62 @@ public class Controller {
     public void run() {
         PromotionGroup promotions = new PromotionGroup();
         ProductGroup products = new ProductGroup();
+
         readPromotionFile(promotions);
         readProductFile(products, promotions);
         products.addOmittedProduct();
 
         OutputView.printProduct(products);
 
-
-        // 단일 입력
-        String input = doRetry(
-                inputView::readMessage,
-                "[ERROR] 유효하지 입력입니다. 다시 입력해 주세요."
-        );
+        doRetryOrder(products);
 
     }
 
-    private <T> T doRetry(Supplier<T> action, String errorMessage) {
+    private void enrollUserOrder(ProductGroup products) {
+        List<String> input = inputView.readProduct();
+        int amount = 0;
+        for (String ip : input) {
+            if (ip.length()<2){
+                throw new IllegalArgumentException("[ERROR] 잘못된 입력입니다. 다시 입력해 주세요.");
+            }
+            ip = ip.substring(1, ip.length() - 1);
+            List<String> parsed = Parser.splitBy(ip, "-");
+            if (parsed.size() != 2) {
+                throw new IllegalArgumentException("[ERROR] 잘못된 입력입니다. 다시 입력해 주세요.");
+            }
+            amount = Validator.validatePositiveNumber(parsed.get(1));
+            products.validateExist(parsed.get(0));
+            products.validateInventory(parsed.get(0),amount);
+        }
+    }
+
+    private <T> T doRetry(Supplier<T> action) {
         int retry = 0;
         while (true) {
             try {
                 return action.get();
             } catch (IllegalArgumentException e) {
                 retry++;
-                System.out.println(errorMessage);
+                System.out.println(e.getMessage());
 
                 if (retry >= MAX_RETRY) {
-                    throw new IllegalStateException("입력 횟수를 초과했습니다.");
+                    throw new IllegalStateException("[ERROR] 입력 횟수를 초과했습니다.");
+                }
+            }
+        }
+    }
+
+    private void doRetryOrder(ProductGroup products) {
+        int retry = 0;
+        while (true) {
+            try {
+                enrollUserOrder(products);
+            } catch (IllegalArgumentException e) {
+                retry++;
+                System.out.println(e.getMessage());
+
+                if (retry >= MAX_RETRY) {
+                    throw new IllegalStateException("[ERROR] 입력 횟수를 초과했습니다.");
                 }
             }
         }
