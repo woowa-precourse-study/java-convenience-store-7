@@ -18,6 +18,10 @@ public class Promotion {
         this.end = end;
     }
 
+    public String getName() {
+        return name;
+    }
+
 
 
     @Override

@@ -5,6 +5,7 @@ import java.util.Objects;
 public class Product {
     private final String name;
     private final int price;
+    private final int inventory;
 
     public String getName() {
         return name;
@@ -32,8 +33,6 @@ public class Product {
     public int hashCode() {
         return Objects.hash(name);
     }
-
-    private final int inventory;
 
     public Product(String name, int price, int inventory) {
         this.name = name;

@@ -1,22 +1,35 @@
 package store.domain;
 
+import java.util.ArrayList;
 import java.util.List;
 
 public class ProductGroup {
-    private final List<Product> products;
-    private final List<Product> promotionProducts;
-
-    public ProductGroup(List<Product> products, List<Product> promotionProducts) {
-        this.products = products;
-        this.promotionProducts = promotionProducts;
-    }
+    private final List<Product> products=new ArrayList<>();
+    private final List<PromotionProduct> promotionProducts=new ArrayList<>();
 
     public void add(Product product){
         products.add(product);
     }
 
-    public void addPromotion(Product product){
-        promotionProducts.add(product);
+    public void addPromotion(PromotionProduct promotionProduct){
+        promotionProducts.add(promotionProduct);
+    }
+
+    public List<Product> getProducts() {
+        return products;
+    }
+
+    public List<PromotionProduct> getPromotionProducts() {
+        return promotionProducts;
+    }
+
+    public void addOmittedProduct(){
+        for (PromotionProduct p:promotionProducts){
+            Product promotionProduct=p.getProduct();
+            if (!products.contains(promotionProduct)){
+                products.add(new Product(promotionProduct.getName(), promotionProduct.getPrice(),0));
+            }
+        }
     }
 
     public void validateExist(String name){
