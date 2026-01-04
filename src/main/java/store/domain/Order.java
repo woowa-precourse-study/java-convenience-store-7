@@ -11,5 +11,11 @@ public class Order {
         this.promotionAmount = promotionAmount;
     }
 
+    public int calculatePrice(){
+        return product.getPrice()*amount;
+    }
+
+
+
 
 }

@@ -31,6 +31,9 @@ public class Controller {
 
         doRetryOrder(products, orders);
 
+        int total=orders.calculateTotal();
+        OutputView.printTotal(total);
+
 
     }
 
@@ -78,7 +81,7 @@ public class Controller {
         while (true) {
             try {
                 enrollUserOrder(products, orders);
-
+                break;
             } catch (IllegalArgumentException e) {
                 retry++;
                 System.out.println(e.getMessage());
