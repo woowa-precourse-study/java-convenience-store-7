@@ -2,6 +2,8 @@ package store;
 
 import camp.nextstep.edu.missionutils.test.NsTest;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.ValueSource;
 
 import java.time.LocalDate;
 
@@ -58,6 +60,33 @@ class ApplicationTest extends NsTest {
         assertSimpleTest(() -> {
             runException("[컵라면-12]", "N", "N");
             assertThat(output()).contains("[ERROR] 재고 수량을 초과하여 구매할 수 없습니다. 다시 입력해 주세요.");
+        });
+    }
+
+    @ParameterizedTest
+    @ValueSource(strings={"[컵라면12]","[컵라면-d]","[12-12]"})
+    void 상품과수량_예외_테스트(String text) {
+        assertSimpleTest(() -> {
+            runException(text, "N", "N");
+            assertThat(output()).contains("[ERROR] 올바르지 않은 형식으로 입력했습니다. 다시 입력해주세요.");
+        });
+    }
+
+    @ParameterizedTest
+    @ValueSource(strings={"k","2"})
+    void 맴버십할인_예외_테스트(String text) {
+        assertSimpleTest(() -> {
+            runException("[컵라면-12]", text, "N");
+            assertThat(output()).contains("[ERROR] 올바르지 않은 형식으로 입력했습니다. 다시 입력해주세요.");
+        });
+    }
+
+    @ParameterizedTest
+    @ValueSource(strings={"k","2"})
+    void 추가구매_예외_테스트(String text) {
+        assertSimpleTest(() -> {
+            runException("[컵라면-12]", "N", text);
+            assertThat(output()).contains("[ERROR] 올바르지 않은 형식으로 입력했습니다. 다시 입력해주세요.");
         });
     }
 
