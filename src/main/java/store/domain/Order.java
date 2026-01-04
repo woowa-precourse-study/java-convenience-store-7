@@ -1,5 +1,7 @@
 package store.domain;
 
+import java.util.Objects;
+
 public class Order {
     private final Product product;
     private final int amount;
@@ -15,7 +17,28 @@ public class Order {
         return product.getPrice()*amount;
     }
 
+    public Product getProduct() {
+        return product;
+    }
 
+    public int getAmount() {
+        return amount;
+    }
 
+    public int getPromotionAmount() {
+        return promotionAmount;
+    }
 
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (o == null || getClass() != o.getClass()) return false;
+        Order order = (Order) o;
+        return Objects.equals(product, order.product);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(product);
+    }
 }

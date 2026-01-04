@@ -34,6 +34,10 @@ public class Promotion {
         return start;
     }
 
+    public LocalDate getEnd() {
+        return end;
+    }
+
     @Override
     public boolean equals(Object o) {
         if (this == o) return true;

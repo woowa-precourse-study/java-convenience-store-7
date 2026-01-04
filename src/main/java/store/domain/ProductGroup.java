@@ -1,39 +1,41 @@
 package store.domain;
 
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 
 public class ProductGroup {
-    private final List<Product> products=new ArrayList<>();
-    private final List<PromotionProduct> promotionProducts=new ArrayList<>();
+    private final List<Product> allProducts=new ArrayList<>();
+    private final List<Product> promotionProducts=new ArrayList<>();
 
     public void add(Product product){
-        products.add(product);
+        allProducts.add(product);
     }
 
-    public void addPromotion(PromotionProduct promotionProduct){
-        promotionProducts.add(promotionProduct);
+    public void addPromotion(Product product){
+        promotionProducts.add(product);
     }
 
     public List<Product> getProducts() {
-        return products;
+        return allProducts;
     }
 
-    public List<PromotionProduct> getPromotionProducts() {
+    public List<Product> getPromotionProducts() {
         return promotionProducts;
     }
 
     public void addOmittedProduct(){
-        for (PromotionProduct p:promotionProducts){
-            Product promotionProduct=p.getProduct();
-            if (!products.contains(promotionProduct)){
-                products.add(new Product(promotionProduct.getName(), promotionProduct.getPrice(),0));
-            }
+        Set<Product> p1= new HashSet<>(promotionProducts);
+        Set<Product> p2= new HashSet<>(allProducts);
+        p1.retainAll(p2);
+        for (Product p:p1){
+            allProducts.add(new Product(p.getName(),p.getPrice(),0,null));
         }
     }
 
     public Product validateExist(String name){
-        for (Product product:products){
+        for (Product product:allProducts){
             if(product.getName().equals(name)){
                 return product;
             }
@@ -43,14 +45,7 @@ public class ProductGroup {
 
     public void validateInventory(String name,int amount){
         int inventory=0;
-        for (Product product:products){
-            if(product.getName().equals(name)){
-                inventory+=product.getInventory();
-            }
-        }
-
-        for (PromotionProduct p:promotionProducts){
-            Product product=p.getProduct();
+        for (Product product:allProducts){
             if(product.getName().equals(name)){
                 inventory+=product.getInventory();
             }
@@ -61,22 +56,4 @@ public class ProductGroup {
         }
     }
 
-    public Promotion getProductPromotion(Product product){
-        for (PromotionProduct p:promotionProducts){
-            if (p.getProduct()==product){
-                return p.getPromotion();
-            }
-        }
-        return null;
-    }
-
-//    public Promotion isPromotion(String name){
-//        for (PromotionProduct p:promotionProducts){
-//            Product product=p.getProduct();
-//            if(product.getName().equals(name) && product.getInventory()>0){
-//                return p.getPromotion();
-//            }
-//        }
-//        return false;
-//    }
 }

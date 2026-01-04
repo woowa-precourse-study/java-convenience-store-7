@@ -4,10 +4,16 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class OrderGroup {
+
+
     private final List<Order> orders = new ArrayList<>();
 
     public void add(Order order) {
         orders.add(order);
+    }
+
+    public List<Order> getOrders() {
+        return orders;
     }
 
     public int calculateTotal(){
@@ -17,5 +23,6 @@ public class OrderGroup {
         }
         return total;
     }
+
 
 }

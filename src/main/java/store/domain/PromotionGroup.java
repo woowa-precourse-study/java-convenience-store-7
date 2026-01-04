@@ -1,5 +1,6 @@
 package store.domain;
 
+import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
@@ -20,4 +21,12 @@ public class PromotionGroup {
                 () -> new IllegalArgumentException("[ERROR] 등록되지 않은 프로모션입니다.")
         );
     }
+
+    public static boolean isValidPromotion(Promotion promotion,LocalDate today){
+        if(promotion.getStart().isBefore(today) && promotion.getEnd().isAfter(today)){
+            return true;
+        }
+        return false;
+    }
+
 }

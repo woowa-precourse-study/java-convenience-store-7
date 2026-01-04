@@ -20,11 +20,12 @@ public class Service {
             while ((line = br.readLine()) != null) {
                 String[] cols = line.split(",");
                 if (cols[3].equals("null")) {
-                    products.add(new Product(cols[0], Integer.parseInt(cols[1]), Integer.parseInt(cols[2])));
+                    products.add(new Product(cols[0], Integer.parseInt(cols[1]), Integer.parseInt(cols[2]),null));
                     continue;
                 }
-                Product product = new Product(cols[0], Integer.parseInt(cols[1]), Integer.parseInt(cols[2]));
-                products.addPromotion(new PromotionProduct(product, promotions.findByName(cols[3])));
+                Product product=new Product(cols[0], Integer.parseInt(cols[1]), Integer.parseInt(cols[2]),promotions.findByName(cols[3]));
+                products.add(product);
+                products.addPromotion(product);
             }
         } catch (IOException e) {
             throw new IllegalStateException("파일을 읽는데 오류가 발생했습니다.");

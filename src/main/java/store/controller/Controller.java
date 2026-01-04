@@ -28,12 +28,10 @@ public class Controller {
         products.addOmittedProduct();
 
         OutputView.printProduct(products);
-
         doRetryOrder(products, orders);
 
         int total=orders.calculateTotal();
         OutputView.printTotal(total);
-
 
     }
 
@@ -43,12 +41,13 @@ public class Controller {
         for (String ip : input) {
             validateParsedSize(ip.length() < 2);
             ip = ip.substring(1, ip.length() - 1);
+
             List<String> parsed = Parser.splitBy(ip, "-");
             validateParsedSize(parsed.size() != 2);
+
             amount = Validator.validatePositiveNumber(parsed.get(1));
             Product product = products.validateExist(parsed.get(0));
             products.validateInventory(parsed.get(0), amount);
-            Promotion promotion = products.getProductPromotion(product);
             orders.add(new Order(product, amount, 0));
         }
     }
