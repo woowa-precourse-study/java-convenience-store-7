@@ -32,10 +32,10 @@ public class ProductGroup {
         }
     }
 
-    public void validateExist(String name){
+    public Product validateExist(String name){
         for (Product product:products){
             if(product.getName().equals(name)){
-                return;
+                return product;
             }
         }
         throw new IllegalArgumentException("[ERROR] 존재하지 않는 상품입니다. 다시 입력해 주세요.");
@@ -61,9 +61,22 @@ public class ProductGroup {
         }
     }
 
-    public boolean isPromotion(){
-        // TODO: 프로모션 promotionProducts에 상품 있는지 (+ 재고 있는지)
-
-        return false;
+    public Promotion getProductPromotion(Product product){
+        for (PromotionProduct p:promotionProducts){
+            if (p.getProduct()==product){
+                return p.getPromotion();
+            }
+        }
+        return null;
     }
+
+//    public Promotion isPromotion(String name){
+//        for (PromotionProduct p:promotionProducts){
+//            Product product=p.getProduct();
+//            if(product.getName().equals(name) && product.getInventory()>0){
+//                return p.getPromotion();
+//            }
+//        }
+//        return false;
+//    }
 }

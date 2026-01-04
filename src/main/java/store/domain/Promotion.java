@@ -22,7 +22,17 @@ public class Promotion {
         return name;
     }
 
+    public int getBuy() {
+        return buy;
+    }
 
+    public int getGet() {
+        return get;
+    }
+
+    public LocalDate getStart() {
+        return start;
+    }
 
     @Override
     public boolean equals(Object o) {

@@ -1,6 +1,5 @@
 package store.controller;
 
-import camp.nextstep.edu.missionutils.Console;
 import store.domain.*;
 import store.exception.Validator;
 import store.service.Service;
@@ -46,11 +45,7 @@ public class Controller {
             amount = Validator.validatePositiveNumber(parsed.get(1));
             Product product = products.validateExist(parsed.get(0));
             products.validateInventory(parsed.get(0), amount);
-
             Promotion promotion = products.getProductPromotion(product);
-            if (promotion != null) {
-//                String d=doRetry(inputView::readPromotion);
-            }
             orders.add(new Order(product, amount, 0));
         }
     }
