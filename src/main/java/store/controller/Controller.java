@@ -1,10 +1,12 @@
 package store.controller;
 
+import camp.nextstep.edu.missionutils.DateTimes;
 import store.domain.*;
 import store.exception.Validator;
 import store.service.Service;
 import store.utils.Parser;
 
+import java.time.LocalDate;
 import java.util.List;
 import java.util.function.Supplier;
 
@@ -24,18 +26,34 @@ public class Controller {
         OrderGroup orders = new OrderGroup();
 
         service.readPromotionFile(promotions);
-        service.readProductFile(products, promotions);
-        products.addOmittedProduct();
+        service.readProductFile(products);
+        service.readProductFileEnrollPromotion(products, promotions);
 
         OutputView.printProduct(products);
         doRetryOrder(products, orders);
+
+        LocalDate now = DateTimes.now().toLocalDate();
+
+        for (Order order:orders.getOrders()){
+            Product product=order.getProduct();
+            if (product.isPromotion(order.getAmount()) && inputView.readPromotion(product)){
+                service.applyPromotion(order);
+                ;
+
+            }
+
+
+
+
+        }
 
         int total=orders.calculateTotal();
         OutputView.printTotal(total);
 
     }
 
-    public void enrollUserOrder(ProductGroup products, OrderGroup orders) {
+    public OrderGroup enrollUserOrder(ProductGroup products,OrderGroup orders) {
+
         List<String> input = inputView.readProduct();
         int amount = 0;
         for (String ip : input) {
@@ -46,10 +64,12 @@ public class Controller {
             validateParsedSize(parsed.size() != 2);
 
             amount = Validator.validatePositiveNumber(parsed.get(1));
-            Product product = products.validateExist(parsed.get(0));
+            Product product=products.findByName(parsed.get(0));
             products.validateInventory(parsed.get(0), amount);
+
             orders.add(new Order(product, amount, 0));
         }
+        return orders;
     }
 
 

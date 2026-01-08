@@ -1,9 +1,6 @@
 package store.domain;
 
-import java.util.ArrayList;
-import java.util.HashSet;
-import java.util.List;
-import java.util.Set;
+import java.util.*;
 
 public class ProductGroup {
     private final List<Product> allProducts=new ArrayList<>();
@@ -25,23 +22,25 @@ public class ProductGroup {
         return promotionProducts;
     }
 
-    public void addOmittedProduct(){
-        Set<Product> p1= new HashSet<>(promotionProducts);
-        Set<Product> p2= new HashSet<>(allProducts);
-        p1.retainAll(p2);
-        for (Product p:p1){
-            allProducts.add(new Product(p.getName(),p.getPrice(),0,null));
-        }
+    public Product findByName(String name){
+        Optional<Product> product = allProducts.stream()
+                .filter(a -> a.getName().equals(name))
+                .findFirst();
+
+        return product.orElseThrow(
+                () -> new IllegalArgumentException("[ERROR] 존재하지 않는 상품입니다. 다시 입력해 주세요.")
+        );
     }
 
-    public Product validateExist(String name){
+    public boolean isPromotion(String name){
         for (Product product:allProducts){
-            if(product.getName().equals(name)){
-                return product;
+            if(product.getName().equals(name) && promotionProducts.contains(product)){
+                return true;
             }
         }
-        throw new IllegalArgumentException("[ERROR] 존재하지 않는 상품입니다. 다시 입력해 주세요.");
+        return false;
     }
+
 
     public void validateInventory(String name,int amount){
         int inventory=0;

@@ -20,13 +20,16 @@ public class InputView {
         return ip;
     }
 
-    public String readPromotion(Product product, Promotion promotion){
-        System.out.printf("현재 %s은(는) %d개를 무료로 더 받을 수 있습니다. 추가하시겠습니까? (Y/N)\n",product.getName(),promotion.getGet());
+    public boolean readPromotion(Product product){
+        System.out.printf("현재 %s은(는) %d개를 무료로 더 받을 수 있습니다. 추가하시겠습니까? (Y/N)\n",product.getName(),product.getBuy());
         String input = readInput(List.of(
                 Validator::validateNotBlank,
                 Validator::validateChoice
         ));
-        return input;
+        if (input.equals("Y")){
+            return true;
+        }
+        return false;
     }
 
     private String readInput(List<Validator> validators) {

@@ -17,6 +17,11 @@ public class Order {
         return product.getPrice()*amount;
     }
 
+    public int addPromotion(int amount) {
+        product.minusInventory(amount);
+        return promotionAmount+amount;
+    }
+
     public Product getProduct() {
         return product;
     }

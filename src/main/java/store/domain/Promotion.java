@@ -1,5 +1,7 @@
 package store.domain;
 
+import camp.nextstep.edu.missionutils.DateTimes;
+
 import java.time.LocalDate;
 import java.util.Objects;
 
@@ -36,6 +38,14 @@ public class Promotion {
 
     public LocalDate getEnd() {
         return end;
+    }
+
+    public boolean isValidPromotion(){
+        LocalDate today = DateTimes.now().toLocalDate();
+        if(start.isBefore(today) && end.isAfter(today)){
+            return true;
+        }
+        return false;
     }
 
     @Override

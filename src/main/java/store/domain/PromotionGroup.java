@@ -22,11 +22,4 @@ public class PromotionGroup {
         );
     }
 
-    public static boolean isValidPromotion(Promotion promotion,LocalDate today){
-        if(promotion.getStart().isBefore(today) && promotion.getEnd().isAfter(today)){
-            return true;
-        }
-        return false;
-    }
-
 }
