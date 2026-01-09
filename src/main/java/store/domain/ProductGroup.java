@@ -22,9 +22,6 @@ public class ProductGroup {
         orders.add(order);
     }
 
-    public void addPromotion(Order order){
-        order.addFreeAmount();
-    }
 
     public Product getOrCreate(Product product) {
         if (!products.contains(product)){
