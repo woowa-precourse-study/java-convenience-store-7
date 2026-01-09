@@ -1,5 +1,6 @@
 package store.controller;
 
+import store.domain.Product;
 import store.domain.ProductGroup;
 import store.dto.ProductDto;
 import store.exception.Validator;
@@ -32,8 +33,18 @@ public class Controller {
                 input=input.substring(1,input.length()-1);
                 List<String> parsedInputs = Parser.splitBy(input,"-");
                 Validator.validateParsedSize(parsedInputs,2);
-                Validator.validatePositiveNumber(parsedInputs.get(1));
-                productGroup.findByName(parsedInputs.get(0));
+
+                int amount = Validator.validatePositiveNumber(parsedInputs.get(1));
+                Product product = productGroup.findByName(parsedInputs.get(0));
+
+                if (product.canApplyPromtion(amount)){
+                    String response = inputView.readPromotion(product.getName());
+                    // TODO: Y일경우 증정 받을 상품을 추가한다.
+                }
+
+
+
+                product.purchase(amount);
             }
             return "";
         });

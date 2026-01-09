@@ -14,8 +14,18 @@ public class InputView {
         String input = readInput(List.of(
                 Validator::validateNotBlank
         ));
-        ;
+
         return Parser.splitBy(input,",");
+    }
+
+    public String readPromotion(String name) {
+        System.out.println("현재 %s은(는) 1개를 무료로 더 받을 수 있습니다. 추가하시겠습니까?");
+        String input = readInput(List.of(
+                Validator::validateNotBlank,
+                Validator::validateChoice
+        ));
+
+        return input;
     }
 
     private String readInput(List<Validator> validators) {

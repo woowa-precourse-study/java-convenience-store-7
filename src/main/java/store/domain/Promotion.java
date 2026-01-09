@@ -20,9 +20,9 @@ public class Promotion {
         this.end = end;
     }
 
-    public boolean isPromotionAvailable(){
+    public boolean isPromotionAvailable(int amount){
         LocalDate today = DateTimes.now().toLocalDate();
-        return (today.isAfter(start.minusDays(1)) && today.isBefore(end.plusDays(1)));
+        return (today.isAfter(start.minusDays(1)) && today.isBefore(end.plusDays(1)) && buy>=amount);
     }
 
     public String getName() {

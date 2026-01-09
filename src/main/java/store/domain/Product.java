@@ -22,6 +22,16 @@ public class Product {
         return inventory;
     }
 
+    public boolean canApplyPromtion(int amount){
+        return (promotion!=null && promotion.isPromotionAvailable(amount));
+    }
+
+    public void purchase(int amount){
+
+
+//        inventory.validateInventoryEnough(amount);
+    }
+
     public List<ProductDto> getProductInfo(){
         List<ProductDto> dtos= new ArrayList<>();
         dtos.add(new ProductDto(name,price,inventory.getNormal(),""));
@@ -47,12 +57,6 @@ public class Product {
         return (promotion!=null);
     }
 
-
-    public void validatePurchaseAvailable(int amount) {
-        if (inventory.getTotalInventory() < amount) {
-            throw new IllegalArgumentException("[ERROR] 재고 수량을 초과하여 구매할 수 없습니다. 다시 입력해주세요.");
-        }
-    }
 
     public void decreaseInventory(int amount) {
         if (promotion != null && promotion.isPromotionAvailable()) {
