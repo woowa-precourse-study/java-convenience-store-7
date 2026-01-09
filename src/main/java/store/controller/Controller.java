@@ -26,28 +26,34 @@ public class Controller {
 
         OutputView.printProducts(productDtos);
 
-        // 단일 입력
-        doRetry(() -> {
-            List<String> inputs = inputView.readPurchase();
-            for (String input:inputs){
-                input=input.substring(1,input.length()-1);
-                List<String> parsedInputs = Parser.splitBy(input,"-");
-                Validator.validateParsedSize(parsedInputs,2);
+        while(true){
+            doRetry(() -> {
+                List<String> inputs = inputView.readPurchase();
+                for (String input:inputs){
+                    if (input.length()<2){
+                        throw new IllegalArgumentException("[ERROR] 잘못된 입력입니다. 다시 입력해 주세요");
+                    }
+                    input=input.substring(1,input.length()-1);
+                    List<String> parsedInputs = Parser.splitBy(input,"-");
+                    Validator.validateParsedSize(parsedInputs,2);
 
-                int amount = Validator.validatePositiveNumber(parsedInputs.get(1));
-                Product product = productGroup.findByName(parsedInputs.get(0));
+                    int amount = Validator.validatePositiveNumber(parsedInputs.get(1));
+                    Product product = productGroup.findByName(parsedInputs.get(0));
 
-                if (product.canApplyPromtion(amount)){
-                    String response = inputView.readPromotion(product.getName());
-                    // TODO: Y일경우 증정 받을 상품을 추가한다.
+//                    if (product.canApplyPromtion(amount)){
+//                        String response = inputView.readPromotion(product.getName());
+//                        // TODO: Y일경우 증정 받을 상품을 추가한다.
+//                    }
+                    product.purchase(amount);
+                    String response = inputView.readMemberShip();
                 }
-
-
-
-                product.purchase(amount);
+                return "";
+            });
+            if (inputView.readAdditionalPurchase().equals("N")){
+                break;
             }
-            return "";
-        });
+        }
+
 
 
     }
