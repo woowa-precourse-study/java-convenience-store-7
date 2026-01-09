@@ -25,6 +25,10 @@ public class Promotion {
         return (today.isAfter(start.minusDays(1)) && today.isBefore(end.plusDays(1)));
     }
 
+    public String getName() {
+        return name;
+    }
+
     @Override
     public boolean equals(Object o) {
         if (this == o) return true;

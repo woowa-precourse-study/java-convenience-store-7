@@ -12,6 +12,18 @@ public class ProductGroup {
         products.add(product);
     }
 
+    public List<Product> getProducts(){
+        return products;
+    }
+
+    public Product getOrCreate(Product product) {
+        if (!products.contains(product)){
+            products.add(product);
+            return product;
+        }
+        return findByName(product.getName());
+    }
+
     public Product findByName(String name){
         Optional<Product> product = products.stream()
                 .filter(a -> a.getName().equals(name))
