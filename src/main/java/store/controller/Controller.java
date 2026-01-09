@@ -47,11 +47,12 @@ public class Controller {
                     }
 
                     productGroup.purchase(product,amount);
-                    String response = inputView.readMemberShip();
+
                 }
                 return "";
 
             });
+            String response = inputView.readMemberShip();
 
             OutputView.printTotalPrice(productGroup.getTotalPrice());
             if (inputView.readAdditionalPurchase().equals("N")){
