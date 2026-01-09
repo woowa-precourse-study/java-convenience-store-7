@@ -5,7 +5,9 @@ import store.domain.ProductGroup;
 import store.domain.Promotion;
 import store.domain.PromotionGroup;
 import store.dto.ProductDto;
+import store.exception.Validator;
 import store.service.Service;
+import store.utils.Parser;
 
 import java.io.BufferedReader;
 import java.io.IOException;
@@ -41,10 +43,18 @@ public class Controller {
         OutputView.printProducts(productDtos);
 
         // 단일 입력
-        String input = doRetry(
-                inputView::readMessage,
-                "[ERROR] 유효하지 입력입니다. 다시 입력해 주세요."
-        );
+        doRetry(() -> {
+            List<String> inputs = inputView.readPurchase();
+            for (String input:inputs){
+                input=input.substring(1,input.length()-1);
+                List<String> parsedInputs = Parser.splitBy(input,"-");
+                Validator.validateParsedSize(parsedInputs,2);
+                Validator.validatePositiveNumber(parsedInputs.get(1));
+                productGroup.findByName(parsedInputs.get(0));
+            }
+            return "";
+        });
+
 
     }
 
@@ -100,14 +110,14 @@ public class Controller {
         }
     }
 
-    private <T> T doRetry(Supplier<T> action, String errorMessage) {
+    private <T> T doRetry(Supplier<T> action) {
         int retry = 0;
         while (true) {
             try {
                 return action.get();
             } catch (IllegalArgumentException e) {
                 retry++;
-                System.out.println(errorMessage);
+                System.out.println(e.getMessage());
 
                 if (retry >= MAX_RETRY) {
                     throw new IllegalStateException("입력 횟수를 초과했습니다.");
