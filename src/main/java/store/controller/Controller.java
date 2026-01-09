@@ -1,6 +1,7 @@
 package store.controller;
 
 import store.domain.Order;
+import store.domain.Orders;
 import store.domain.Product;
 import store.domain.ProductGroup;
 import store.dto.ProductDto;
@@ -28,48 +29,53 @@ public class Controller {
         OutputView.printProducts(productDtos);
 
         while(true){
-            doRetry(() -> {
+            Orders orders = doRetry(() -> {
                 List<String> inputs = inputView.readPurchase();
+                Orders newOrders = new Orders();
+
                 for (String input:inputs){
-                    if (input.length()<2){
-                        throw new IllegalArgumentException("[ERROR] 잘못된 입력입니다. 다시 입력해 주세요");
-                    }
-                    input=input.substring(1,input.length()-1);
-                    List<String> parsedInputs = Parser.splitBy(input,"-");
-                    Validator.validateParsedSize(parsedInputs,2);
+                    List<String> parsedInputs = getParsedInputs(input);
 
                     int amount = Validator.validatePositiveNumber(parsedInputs.get(1));
                     Product product = productGroup.findByName(parsedInputs.get(0));
                     product.validateInventoryEnough(amount);
 
-                    Order order = product.getOrder(amount);
+                    Order order = new Order(product.getName(),amount,product.getPrice());
 
                     if (product.canApplyPromtion(amount)){
                         String response = inputView.readPromotion(product.getName());
                         order.addFreeAmount(product.getFreeAmount(amount));
                     }
 
-
                     // TODO : 재고 감소
                     productGroup.purchase(product,amount);
 
+                    newOrders.addOrder(order);
                 }
-                return "";
+                return newOrders;
 
             });
 
             if (inputView.readMemberShip().equals("Y")){
-                productGroup.calculateMemberShipDiscount();
+                orders.calculateMemberShipDiscount();
             }
 
-            OutputView.printTotalPrice(productGroup.getTotalPrice());
+            OutputView.printTotalPrice(orders.getTotalPrice());
             if (inputView.readAdditionalPurchase().equals("N")){
                 break;
             }
         }
 
+    }
 
-
+    private List<String> getParsedInputs(String input) {
+        if (input.length()<2){
+            throw new IllegalArgumentException("[ERROR] 잘못된 입력입니다. 다시 입력해 주세요");
+        }
+        input = input.substring(1, input.length()-1);
+        List<String> parsedInputs = Parser.splitBy(input,"-");
+        Validator.validateParsedSize(parsedInputs,2);
+        return parsedInputs;
     }
 
     private <T> T doRetry(Supplier<T> action) {

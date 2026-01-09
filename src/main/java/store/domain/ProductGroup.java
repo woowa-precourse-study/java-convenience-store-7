@@ -6,8 +6,6 @@ import java.util.Optional;
 
 public class ProductGroup {
     private final List<Product> products = new ArrayList<>();
-    private final List<Order> orders = new ArrayList<>();
-    private int membershipDiscount = 0;
 
     public void addProduct(Product product){
         products.add(product);
@@ -18,8 +16,7 @@ public class ProductGroup {
     }
 
     public void purchase(Product product,int amount){
-        Order order = new Order(product.getName(),amount,product.getPrice());
-        orders.add(order);
+
     }
 
 
@@ -41,23 +38,5 @@ public class ProductGroup {
         );
     }
 
-    public void calculateMemberShipDiscount(){
-         int membership = orders.stream()
-                .filter(o -> o.getFreeAmount()!=0)
-                .mapToInt(Order::getTotalPurchase)
-                .sum();
-         membership = (int)(membership * 0.3);
-        if (membership>8000){
-            membershipDiscount=8000;
-            return;
-        }
-        membershipDiscount=membership;
-    }
-
-    public int getTotalPrice(){
-        return orders.stream()
-                .mapToInt(Order::getTotalPurchase)
-                .sum();
-    }
 
 }

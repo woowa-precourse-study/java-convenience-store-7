@@ -1,6 +1,5 @@
 package store.domain;
 
-import camp.nextstep.edu.missionutils.DateTimes;
 import store.dto.ProductDto;
 
 import java.util.ArrayList;
@@ -18,20 +17,12 @@ public class Product {
         this.price = price;
     }
 
-    public Inventory getInventory(){
-        return inventory;
-    }
-
     public boolean canApplyPromtion(int amount){
         return (promotion!=null && promotion.isPromotionAvailable(amount));
     }
 
     public int getFreeAmount(int amount){
         return promotion.calculatePromotionAmount(amount);
-    }
-
-    public Order getOrder(int amount){
-        return new Order(name,amount,price);
     }
 
     public void validateInventoryEnough(int amount){
@@ -58,10 +49,6 @@ public class Product {
 
     public void addPromotion(Promotion newPromotion) {
         promotion = newPromotion;
-    }
-
-    public boolean hasPromotion(){
-        return (promotion!=null);
     }
 
 

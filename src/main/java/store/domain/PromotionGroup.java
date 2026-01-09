@@ -11,14 +11,6 @@ public class PromotionGroup {
         promotions.add(promotion);
     }
 
-    public Promotion getOrCreate(Promotion promotion) {
-        if (!promotions.contains(promotion)){
-            promotions.add(promotion);
-            return promotion;
-        }
-        return findByName(promotion.getName());
-    }
-
     public Promotion findByName(String name){
         Optional<Promotion> promotion = promotions.stream()
                 .filter(a -> a.getName().equals(name))
