@@ -21,4 +21,9 @@ public class OutputView {
         }
 
     }
+
+    public static void printTotalPrice(int total){
+        DecimalFormat df = new DecimalFormat("###,###");
+        System.out.printf("내실돈      %s원\n",df.format(total));
+    }
 }

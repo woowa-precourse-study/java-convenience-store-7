@@ -39,16 +39,21 @@ public class Controller {
 
                     int amount = Validator.validatePositiveNumber(parsedInputs.get(1));
                     Product product = productGroup.findByName(parsedInputs.get(0));
+                    product.validateInventoryEnough(amount);
 
-//                    if (product.canApplyPromtion(amount)){
-//                        String response = inputView.readPromotion(product.getName());
-//                        // TODO: Y일경우 증정 받을 상품을 추가한다.
-//                    }
-                    product.purchase(amount);
+                    if (product.canApplyPromtion(amount)){
+                        String response = inputView.readPromotion(product.getName());
+                        // TODO: Y일경우 증정 받을 상품을 추가한다.
+                    }
+
+                    productGroup.purchase(product,amount);
                     String response = inputView.readMemberShip();
                 }
                 return "";
+
             });
+
+            OutputView.printTotalPrice(productGroup.getTotalPrice());
             if (inputView.readAdditionalPurchase().equals("N")){
                 break;
             }

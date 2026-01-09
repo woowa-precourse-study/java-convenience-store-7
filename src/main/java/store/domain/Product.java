@@ -26,8 +26,10 @@ public class Product {
         return (promotion!=null && promotion.isPromotionAvailable(amount));
     }
 
-    public void purchase(int amount){
+
+    public void validateInventoryEnough(int amount){
         inventory.validateInventoryEnough(amount);
+
     }
 
     public List<ProductDto> getProductInfo(){
