@@ -61,6 +61,14 @@ class ApplicationTest extends NsTest {
         });
     }
 
+    @Test
+    void 존재하지_않는_상품_예외_테스트() {
+        assertSimpleTest(() -> {
+            runException("[면-12]");
+            assertThat(output()).contains("[ERROR] 존재하지 않는 상품입니다. 다시 입력해 주세요.");
+        });
+    }
+
     @Override
     public void runMain() {
         Application.main(new String[]{});
