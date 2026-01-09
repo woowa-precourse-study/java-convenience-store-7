@@ -27,9 +27,7 @@ public class Product {
     }
 
     public void purchase(int amount){
-
-
-//        inventory.validateInventoryEnough(amount);
+        inventory.validateInventoryEnough(amount);
     }
 
     public List<ProductDto> getProductInfo(){
@@ -59,7 +57,7 @@ public class Product {
 
 
     public void decreaseInventory(int amount) {
-        if (promotion != null && promotion.isPromotionAvailable()) {
+        if (promotion != null && promotion.isPromotionAvailable(amount)) {
             inventory.decreasePromotionInventoryFirst(amount);
         }
         inventory.decreaseNormalInventory(amount);

@@ -37,7 +37,7 @@ public interface Validator {
 
     static void validateChoice(String input) {
         if (!Set.of("Y","N").contains(input)) {
-            throw new IllegalArgumentException("[ERROR] 잘못된 입력입니다. 다시 입력해 주세요");
+            throw new IllegalArgumentException("[ERROR] 잘못된 입력입니다. 다시 입력해 주세요.");
         }
     }
 
