@@ -7,7 +7,7 @@ import java.util.Optional;
 public class ProductGroup {
     private final List<Product> products = new ArrayList<>();
     private final List<Order> orders = new ArrayList<>();
-    private final int membershipDiscount = 0;
+    private int membershipDiscount = 0;
 
     public void addProduct(Product product){
         products.add(product);
@@ -41,7 +41,16 @@ public class ProductGroup {
     }
 
     public void calculateMemberShipDiscount(){
-        // TODO : orders 중 freeAmount가 0이 아닌 애들만 가격 구해서 30% 최대 8000원
+         int membership = orders.stream()
+                .filter(o -> o.getFreeAmount()!=0)
+                .mapToInt(Order::getTotalPurchase)
+                .sum();
+         membership = (int)(membership * 0.3);
+        if (membership>8000){
+            membershipDiscount=8000;
+            return;
+        }
+        membershipDiscount=membership;
     }
 
     public int getTotalPrice(){
