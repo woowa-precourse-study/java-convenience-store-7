@@ -26,6 +26,13 @@ public class Product {
         return (promotion!=null && promotion.isPromotionAvailable(amount));
     }
 
+    public int getFreeAmount(int amount){
+        return promotion.calculatePromotionAmount(amount);
+    }
+
+    public Order getOrder(int amount){
+        return new Order(name,amount,price);
+    }
 
     public void validateInventoryEnough(int amount){
         inventory.validateInventoryEnough(amount);

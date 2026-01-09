@@ -25,6 +25,9 @@ public class Promotion {
         return (today.isAfter(start.minusDays(1)) && today.isBefore(end.plusDays(1)) && buy>=amount);
     }
 
+    public int calculatePromotionAmount(int amount){
+        return amount/buy;
+    }
     public String getName() {
         return name;
     }

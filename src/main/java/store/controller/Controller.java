@@ -1,5 +1,6 @@
 package store.controller;
 
+import store.domain.Order;
 import store.domain.Product;
 import store.domain.ProductGroup;
 import store.dto.ProductDto;
@@ -41,18 +42,25 @@ public class Controller {
                     Product product = productGroup.findByName(parsedInputs.get(0));
                     product.validateInventoryEnough(amount);
 
+                    Order order = product.getOrder(amount);
+
                     if (product.canApplyPromtion(amount)){
                         String response = inputView.readPromotion(product.getName());
-                        // TODO: Y일경우 증정 받을 상품을 추가한다.
+                        order.addFreeAmount(product.getFreeAmount(amount));
                     }
 
+
+                    // TODO : 재고 감소
                     productGroup.purchase(product,amount);
 
                 }
                 return "";
 
             });
-            String response = inputView.readMemberShip();
+
+            if (inputView.readMemberShip().equals("Y")){
+                productGroup.calculateMemberShipDiscount();
+            }
 
             OutputView.printTotalPrice(productGroup.getTotalPrice());
             if (inputView.readAdditionalPurchase().equals("N")){
