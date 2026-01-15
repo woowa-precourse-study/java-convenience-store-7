@@ -26,9 +26,9 @@ public class Controller {
     public void run() {
         List<ProductDto> productDtos = service.getProductDtos(productGroup);
 
-        OutputView.printProducts(productDtos);
-
         while(true){
+            OutputView.printProducts(productDtos);
+
             Orders orders = doRetry(() -> {
                 List<String> inputs = inputView.readPurchase();
                 Orders newOrders = new Orders();
